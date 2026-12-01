@@ -1,16 +1,18 @@
+
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS):
+ *   the build resolves @import from the filesystem. Load those with a <link> in the head()
+ *   of src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
  */
 /* No Tailwind preflight: the migrated site stylesheet (src/jmetik.css) relies on browser default styles. */
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
-@source "../src";
 @import "tw-animate-css";
+
+@source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
