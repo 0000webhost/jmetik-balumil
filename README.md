@@ -1,29 +1,37 @@
-# Welcome to your Lovable project
+# Jmetik Balumil
 
-This project was built with [Lovable](https://lovable.dev).
+Sitio web oficial de Jmetik Balumil – Grupo de Tejedoras de Larráinzar, Chiapas.
 
-## Build with Lovable
+## Stack
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- React 19 + TypeScript
+- TanStack Start + Vite
+- Cloudflare Workers (hosting)
+- Supabase (base de datos, autenticación y almacenamiento)
+- Mercado Pago (pagos)
+- Resend (correo electrónico)
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Desarrollo local
 
-## Development
+Requisitos: Node.js 22.12 o superior y Bun.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+bun run dev
 ```
 
-## Built with
+## Compilación y despliegue
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```bash
+bun run build
+bun run preview
+bun run deploy
+```
+
+`bun run deploy` compila y publica en Cloudflare Workers mediante Wrangler.
+
+## Variables de entorno
+
+Copia `.env.example` a `.env` para desarrollo local y completa los valores. En producción, configura las variables y secretos en Cloudflare Workers. Nunca subas `.env`, `.dev.vars` ni claves privadas a GitHub.
+
+Las claves públicas de Supabase (`VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`) se utilizan en el navegador. Las claves secretas, Mercado Pago, Resend y `SUPABASE_SECRET_KEY` son exclusivamente del servidor.
